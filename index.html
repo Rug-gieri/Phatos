@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patos Filosóficos - Blog de Filosofia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        :root {
+            --sepia-dark: #6b4f37;
+            --sepia-medium: #9c7c5c;
+            --sepia-light: #e6d5b8;
+            --sepia-bg: #f5f0e6;
+            --sepia-text: #3c2f2f;
+            --white: #ffffff;
+        }
+        
+        body {
+            background-color: var(--sepia-bg);
+            color: var(--sepia-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        /* Estilos do cabeçalho e navegação */
+        header {
+            background-color: var(--sepia-dark);
+            color: var(--sepia-light);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--sepia-light);
+            display: flex;
+            align-items: center;
+            z-index: 1001;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        .logo-text {
+            font-family: 'Palatino Linotype', serif;
+            letter-spacing: 1px;
+        }
+        
+        .logo-text span {
+            color: var(--white);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-size: 1.1rem;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--white);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--sepia-light);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Estilos da seção principal */
+        .hero {
+            padding: 80px 0 60px;
+            background-color: var(--sepia-bg);
+            border-bottom: 1px solid var(--sepia-medium);
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            color: var(--sepia-dark);
+            font-family: 'Palatino Linotype', serif;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--sepia-medium);
+            font-style: italic;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-text {
+            font-size: 1.15rem;
+            color: var(--sepia-text);
+            text-align: justify;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .hero-text p {
+            margin-bottom: 25px;
+        }
+        
+        /* Estilos da seção de conteúdo */
+        .content-section {
+            padding: 60px 0;
+            flex-grow: 1;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--sepia-dark);
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Palatino Linotype', serif;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--sepia-medium);
+        }
+        
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .post-card {
+            background-color: var(--white);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .post-img {
+            height: 200px;
+            width: 100%;
+            background-color: var(--sepia-medium);
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .post-content {
+            padding: 25px;
+        }
+        
+        .post-title {
+            font-size: 1.4rem;
+            color: var(--sepia-dark);
+            margin-bottom: 15px;
+            font-family: 'Palatino Linotype', serif;
+        }
+        
+        .post-excerpt {
+            color: var(--sepia-text);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--sepia-medium);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sepia-light);
+            padding-top: 15px;
+        }
+        
+        /* Estilos do rodapé */
+        footer {
+            background-color: var(--sepia-dark);
+            color: var(--sepia-light);
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            font-family: 'Palatino Linotype', serif;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--sepia-medium);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--sepia-light);
+            color: var(--sepia-dark);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--sepia-light);
+        }
+        
+        /* Estilos para páginas de conteúdo */
+        .page-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: var(--white);
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .page-content h2 {
+            color: var(--sepia-dark);
+            margin-bottom: 20px;
+            font-family: 'Palatino Linotype', serif;
+        }
+        
+        .page-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .contact-form {
+            margin-top: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--sepia-dark);
+            font-weight: bold;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--sepia-medium);
+            border-radius: 4px;
+            font-size: 1rem;
+            background-color: var(--sepia-bg);
+            color: var(--sepia-text);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--sepia-dark);
+            box-shadow: 0 0 0 2px rgba(107, 79, 55, 0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--sepia-dark);
+            color: var(--sepia-light);
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--sepia-medium);
+            color: var(--white);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--sepia-dark);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 20px 0;
+                transform: translateX(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                z-index: 1000;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.active {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            
+            nav ul li {
+                margin: 20px 0;
+            }
+            
+            nav ul li a {
+                font-size: 1.3rem;
+            }
+            
+            .hero {
+                padding: 60px 0 40px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.9rem;
+            }
+            
+            .footer-section {
+                flex: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .hero-text {
+                font-size: 1.05rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .post-card {
+                margin-bottom: 20px;
+            }
+            
+            .page-content {
+                padding: 30px 15px;
+            }
+        }
+        
+        /* Classe para ocultar elementos */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho e Navegação -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <img style="width: 3rem;" src="images/phatos.png">
+                
+                <div class="logo-text">Phatøs <span>Filosóficos</span></div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" class="nav-link" data-page="homePage">Início</a></li>
+                    <li><a href="#" class="nav-link" data-page="aboutPage">Sobre</a></li>
+                    <li><a href="#" class="nav-link" data-page="textsPage">Textos</a></li>
+                    <li><a href="#" class="nav-link" data-page="contactPage">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal (Página Inicial) -->
+    <main id="homePage">
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Reflexões sobre a Existência</h1>
+                <div class="hero-subtitle">
+                    "A vida só pode ser compreendida olhando-se para trás; mas só pode ser vivida olhando-se para frente." — Søren Kierkegaard
+                </div>
+                <div class="hero-text">
+                    <p>A filosofia não é apenas uma disciplina acadêmica, mas um modo de vida que nos convida a questionar as certezas estabelecidas e a buscar compreensão sobre nossa existência. Desde os primórdios da civilização, filósofos têm se dedicado a explorar as grandes questões: Quem somos? De onde viemos? Para onde vamos? Qual o sentido da vida?</p>
+                    
+                    <p>Neste espaço, buscamos resgatar o espírito contemplativo da filosofia, não como uma coleção de respostas prontas, mas como um convite ao pensamento crítico e à reflexão profunda. Aqui, exploramos ideias que atravessaram séculos e continuam relevantes para compreendermos os desafios do mundo contemporâneo.</p>
+                    
+                    <p>A jornada filosófica é solitária, mas não isolada. É através do diálogo com os grandes pensadores e com nossos contemporâneos que refinamos nossas ideias e ampliamos nossa compreensão. Convidamos você a embarcar nesta jornada conosco, através de textos que exploram a ética, a metafísica, a epistemologia e a estética, sempre com um olhar atento às implicações práticas dessas reflexões para nossa vida cotidiana.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">Textos Recentes</h2>
+                <div class="posts-grid">
+                    <div class="post-card">
+                        <div class="post-img" style="background-image: url('https://images.unsplash.com/photo-1528715471579-d1bcf0ba5e83?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="post-content">
+                            <h3 class="post-title">A Ética do Cuidado na Sociedade Contemporânea</h3>
+                            <p class="post-excerpt">Reflexão sobre como a filosofia do cuidado, proposta por pensadores como Carol Gilligan e Emmanuel Levinas, pode oferecer respostas aos desafios éticos de nosso tempo...</p>
+                            <div class="post-meta">
+                                <span><i class="far fa-calendar"></i> 15 de Outubro, 2023</span>
+                                <span><i class="far fa-clock"></i> 8 min de leitura</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="post-card">
+                        <div class="post-img" style="background-image: url('https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-1.2.1&auto=format&fit=crop&w-800&q=80');"></div>
+                        <div class="post-content">
+                            <h3 class="post-title">O Conceito de Liberdade em Sartre e Camus</h3>
+                            <p class="post-excerpt">Análise comparativa das perspectivas existencialistas sobre a liberdade humana, explorando como Sartre e Camus concebem nossa capacidade de escolha frente ao absurdo...</p>
+                            <div class="post-meta">
+                                <span><i class="far fa-calendar"></i> 8 de Outubro, 2023</span>
+                                <span><i class="far fa-clock"></i> 10 min de leitura</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="post-card">
+                        <div class="post-img" style="background-image: url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="post-content">
+                            <h3 class="post-title">A Beleza como Experiência Estética em Kant</h3>
+                            <p class="post-excerpt">Exame da Crítica da Faculdade do Juízo de Immanuel Kant e sua concepção de beleza como experiência desinteressada que une sensibilidade e entendimento...</p>
+                            <div class="post-meta">
+                                <span><i class="far fa-calendar"></i> 1 de Outubro, 2023</span>
+                                <span><i class="far fa-clock"></i> 12 min de leitura</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Página Sobre -->
+    <div id="aboutPage" class="hidden">
+        <div class="container">
+            <div class="page-content">
+                <h2>Sobre o Autor</h2>
+                <p>Meu nome é VI ou Vinícius Tavares, e há mais de quinze anos me dedico ao estudo e à escrita filosófica. Formado em Filosofia pela Universidade de Rondônia com mestrado em Ética e Filosofia Política, desenvolvi minha carreira na intersecção entre a reflexão acadêmica e a divulgação filosófica para o público geral.</p>
+                
+                <p>A ideia do "Patos Filosóficos" nasceu de uma metáfora que sempre me acompanhou: assim como os patos parecem deslizar calmamente sobre a água enquanto, sob a superfície, movem suas patas vigorosamente, a reflexão filosófica muitas vezes parece um exercício tranquilo de pensamento, mas exige um esforço constante e dedicado por trás das aparências.</p>
+                
+                <p>Meu trabalho se concentra em tornar acessíveis as complexas ideias filosóficas sem simplificá-las demais, mantendo o rigor conceitual ao mesmo tempo em que as conecta com questões do cotidiano. Acredito firmemente que a filosofia não deve permanecer confinada às salas de aula, mas deve ser uma ferramenta viva para compreender e transformar nossa realidade.</p>
+                
+                <p>Além dos textos publicados neste blog, também sou autor de dois livros: "Horizontes Éticos: Reflexões para um Mundo em Transformação" (2018) e "Diálogos com o Absurdo: Encontros entre Filosofia e Literatura" (2021). Participo regularmente de palestras, workshops e programas de divulgação filosófica, sempre com o objetivo de promover o pensamento crítico e reflexivo.</p>
+                
+                <p>Este espaço é um convite ao diálogo. As portas estão sempre abertas para conversas, debates e trocas de ideias. Afinal, como dizia Sócrates, "uma vida não examinada não vale a pena ser vivida".</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Textos -->
+    <div id="textsPage" class="hidden">
+        <div class="container">
+            <div class="page-content">
+                <h2>Textos Filosóficos</h2>
+                <p>Esta seção reúne meus escritos filosóficos, organizados por tema e período. Cada texto é resultado de pesquisa, reflexão e um desejo genuíno de compartilhar ideias que possam provocar questionamentos e insights.</p>
+                
+                <h3>Ética e Filosofia Moral</h3>
+                <ul>
+                    <li><strong>A Ética do Cuidado na Sociedade Contemporânea</strong> - Reflexão sobre como a filosofia do cuidado pode oferecer respostas aos desafios éticos de nosso tempo.</li>
+                    <li><strong>Virtude e Felicidade em Aristóteles</strong> - Análise da conexão entre caráter virtuoso e vida plena na ética aristotélica.</li>
+                    <li><strong>O Imperativo Categórico em Kant</strong> - Exame da formulação e aplicação do princípio moral fundamental kantiano.</li>
+                </ul>
+                
+                <h3>Filosofia Política</h3>
+                <ul>
+                    <li><strong>Justiça como Equidade em John Rawls</strong> - Discussão sobre a teoria da justiça rawlsiana e suas implicações para sociedades democráticas.</li>
+                    <li><strong>O Contrato Social: Hobbes, Locke e Rousseau</strong> - Comparação das diferentes concepções de contrato social na filosofia política moderna.</li>
+                    <li><strong>Democracia Deliberativa e Esfera Pública</strong> - Reflexão sobre o papel do debate público em sociedades democráticas contemporâneas.</li>
+                </ul>
+                
+                <h3>Filosofia da Mente e Epistemologia</h3>
+                <ul>
+                    <li><strong>O Problema Mente-Corpo na Filosofia Contemporânea</strong> - Análise das principais abordagens ao problema da relação entre mente e corpo.</li>
+                    <li><strong>Ceticismo e Justificação do Conhecimento</strong> - Exame dos desafios céticos e respostas na epistemologia contemporânea.</li>
+                    <li><strong>Fenomenologia da Percepção em Merleau-Ponty</strong> - Exploração da abordagem fenomenológica à experiência perceptiva.</li>
+                </ul>
+                
+                <h3>Existencialismo e Fenomenologia</h3>
+                <ul>
+                    <li><strong>O Conceito de Liberdade em Sartre e Camus</strong> - Análise comparativa das perspectivas existencialistas sobre a liberdade humana.</li>
+                    <li><strong>Angústia e Autenticidade em Kierkegaard</strong> - Reflexão sobre os conceitos fundamentais da filosofia kierkegaardiana.</li>
+                    <li><strong>Ser e Tempo: A Analítica do Dasein em Heidegger</strong> - Introdução aos conceitos fundamentais da obra magna heideggeriana.</li>
+                </ul>
+                
+                <p>Novos textos são adicionados regularmente. Para sugestões de temas ou para participar das discussões, sinta-se à vontade para entrar em contato através da página de contato.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Contato -->
+    <div id="contactPage" class="hidden">
+        <div class="container">
+            <div class="page-content">
+                <h2>Entre em Contato</h2>
+                <p>Fico feliz em receber mensagens de leitores, sugestões de temas para textos, convites para palestras ou simplesmente trocar ideias sobre filosofia. Preencha o formulário abaixo e entrarei em contato o mais breve possível.</p>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nome</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Assunto</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" class="form-control" rows="6" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Enviar Mensagem</button>
+                    </form>
+                </div>
+                
+                <div style="margin-top: 40px;">
+                    <h3>Outras formas de contato</h3>
+                    <p><i class="fas fa-envelope"></i> E-mail: contato@patosfilosoficos.com</p>
+                    <p><i class="fas fa-phone"></i> Telefone: (11) 99999-9999</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Endereço: Rua das Reflexões, 123 - São Paulo, SP</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Patos Filosóficos</h3>
+                    <p>Um espaço dedicado à reflexão filosófica acessível e profunda. Exploramos as grandes questões da existência humana através de textos que dialogam com a tradição filosófica e os desafios contemporâneos.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#" class="footer-nav-link" data-page="homePage">Início</a></li>
+                        <li><a href="#" class="footer-nav-link" data-page="aboutPage">Sobre</a></li>
+                        <li><a href="#" class="footer-nav-link" data-page="textsPage">Textos</a></li>
+                        <li><a href="#" class="footer-nav-link" data-page="contactPage">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Inscreva-se para receber notificações sobre novos textos e eventos filosóficos.</p>
+                    <form id="newsletterForm">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Seu e-mail" required>
+                        </div>
+                        <button type="submit" class="btn">Inscrever-se</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Patos Filosóficos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Código JavaScript simplificado e funcional
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos principais
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const footerLinks = document.querySelectorAll('.footer-nav-link');
+            
+            // Função para alternar o menu hamburguer
+            function toggleMenu() {
+                navMenu.classList.toggle('active');
+                // Altera o ícone do botão
+                const icon = menuToggle.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+            
+            // Função para fechar o menu (usado em mobile)
+            function closeMenu() {
+                navMenu.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+            
+            // Função para mostrar uma página específica
+            function showPage(pageId) {
+                // Esconde todas as páginas
+                document.querySelectorAll('main, div[id$="Page"]').forEach(page => {
+                    if (page.id) {
+                        page.classList.add('hidden');
+                    }
+                });
+                
+                // Mostra a página solicitada
+                const pageToShow = document.getElementById(pageId);
+                if (pageToShow) {
+                    pageToShow.classList.remove('hidden');
+                }
+                
+                // Fecha o menu no mobile
+                if (window.innerWidth <= 768) {
+                    closeMenu();
+                }
+            }
+            
+            // Evento para o botão hamburguer
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation(); // Impede que o clique se propague
+                toggleMenu();
+            });
+            
+            // Eventos para os links de navegação
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Eventos para os links do rodapé
+            footerLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Fecha o menu ao clicar fora dele (apenas em mobile)
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768 && 
+                    !navMenu.contains(e.target) && 
+                    !menuToggle.contains(e.target) && 
+                    navMenu.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+            
+            // Fecha o menu ao redimensionar a janela para tamanho desktop
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768 && navMenu.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+            
+            // Formulário de contato
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Obrigado pela sua mensagem! Entrarei em contato em breve.');
+                    contactForm.reset();
+                    showPage('homePage');
+                });
+            }
+            
+            // Formulário de newsletter
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Obrigado por se inscrever na nossa newsletter!');
+                    newsletterForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
